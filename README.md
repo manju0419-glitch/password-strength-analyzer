@@ -1,46 +1,141 @@
-# Password Strength Analyzer
+#  Password Strength Analyzer
 
-A mini backend project that scores password strength using entropy plus pattern detection,
-exposed as a Python library, a CLI, and a REST API.
+A Python-based Password Strength Analyzer that evaluates password security using entropy calculation, pattern detection, and common-password checking. It includes a Flask-powered web interface, a command-line interface (CLI), and a secure password generator.
 
-## How it works
-1. **Character pool**: lowercase (26), uppercase (26), digits (10), symbols (32), unicode (+64).
-2. **Pattern detection**: repeats (`aaa`), sequences (`abc`, `4321`), keyboard walks (`qwerty`).
-   Each run counts as one character of effective length, not many.
-3. **Entropy**: `effective_length x log2(pool_size)` bits.
-4. **Common-password check**: exact matches, leetspeak-normalised matches (`P@ssw0rd` -> `password`),
-   and "common base + suffix" (`password2024`) are heavily penalised.
-5. **Output**: score 0-100, rating, estimated offline crack time (10^10 guesses/sec),
-   issues found, and suggestions.
+##  Features
 
-## Run
-```bash
-python cli.py                      # secure prompt (input hidden)
-python cli.py "MyP@ss123" --json   # JSON output
-python cli.py --generate 20        # generate and analyze a secure password
+- **Password Strength Analysis** – Evaluates password strength on a 0–100 scale.
+- **Entropy Calculation** – Estimates password randomness in bits.
+- **Pattern Detection** – Identifies repeated characters, sequences, and keyboard patterns.
+- **Common Password Detection** – Checks against a list of commonly used passwords.
+- **Crack Time Estimation** – Provides an approximate offline guessing-time estimate.
+- **Password Generator** – Generates random passwords using Python's secure random module.
+- **Web Interface** – Simple interface to analyze and generate passwords.
+- **Command-Line Interface** – Run password analysis directly from the terminal.
 
-pip install -r requirements.txt
-python app.py                      # API on http://127.0.0.1:5000
-curl -X POST localhost:5000/analyze -H "Content-Type: application/json" \
-     -d '{"password":"Tr0ub4dor&3"}'
+##  Technologies Used
 
-python -m unittest discover -s tests -v
+- Python
+- Flask
+- HTML5
+- CSS3
+- JavaScript
+- Git and GitHub
+
+##  Project Structure
+
+```text
+password-strength-analyzer/
+│
+├── app.py
+├── analyzer.py
+├── cli.py
+├── common_passwords.txt
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   └── index.html
+│
+└── static/
+    ├── css/
+    │   └── style.css
+    │
+    └── js/
+        └── Scripts.js
 ```
 
-## API
-| Method | Route | Description |
+##  Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/manju0419-glitch/password-strength-analyzer.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd password-strength-analyzer
+```
+
+### 3. Create a Virtual Environment (Recommended)
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install flask
+```
+
+### 5. Run the Web Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+##  Command-Line Usage
+
+To run the command-line version:
+
+```bash
+python cli.py
+```
+
+##  API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/analyze` | body `{"password": "..."}` -> analysis JSON |
-| GET | `/generate?length=16` | secure random password |
-| GET | `/health` | liveness check |
+| GET | `/` | Opens the web interface |
+| GET | `/health` | Checks application status |
+| POST | `/analyze` | Analyzes a password |
+| GET | `/generate` | Generates a random password |
 
-## Security notes
-- Passwords are never logged, stored, or cached (`Cache-Control: no-store`); CLI uses `getpass`.
-- Run the API behind HTTPS in any real deployment.
-- Generator uses Python's `secrets` module (CSPRNG).
+### Example API Request
 
-## Limitations / extension ideas
-- Small embedded common-password list: swap in a larger list (e.g. top 100k) or add a
-  Have I Been Pwned k-anonymity range check.
-- No full dictionary or name detection, so word-based passphrases and names are over-estimated.
-- Add a React/HTML frontend with a live strength meter, rate limiting, and Docker packaging.
+**POST** `/analyze`
+
+```json
+{
+  "password": "ExamplePassword123!"
+}
+```
+
+##  Security Considerations
+
+- Uses Python's `secrets` module for secure password generation.
+- Passwords are not intentionally stored or logged by the application.
+- Crack-time estimates are approximate and depend on the assumptions used.
+- This project is intended for educational and demonstration purposes, not as a substitute for a professional password-security audit.
+
+##  Future Improvements
+
+- More advanced password pattern detection.
+- Improved password security recommendations.
+- Additional analysis features.
+- Enhanced user interface and accessibility.
+
+##  Author
+
+**Manjunath S Arkachar**
+
+GitHub: [@manju0419-glitch](https://github.com/manju0419-glitch)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
