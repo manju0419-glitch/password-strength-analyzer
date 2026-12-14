@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureCheck | Password Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">◈ SecureCheck</div>
+        <span class="header-tag">PASSWORD SECURITY TOOL</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="eyebrow">PERSONAL SECURITY DASHBOARD</div>
+            <h1>How strong is your <span>password?</span></h1>
+            <p>Analyze password strength, detect vulnerabilities and improve your digital security.</p>
+        </section>
+
+        <section class="analyzer-card">
+
+            <div class="card-heading">
+                <h2>Password Analyzer</h2>
+                <span class="secure-label">PRIVATE & SECURE</span>
+            </div>
+
+            <label for="password">ENTER PASSWORD</label>
+
+            <div class="password-box">
+                <input type="password" id="password"
+                       placeholder="Enter your password..."
+                       maxlength="256" autocomplete="off">
+                <button id="togglePassword" type="button">SHOW</button>
+            </div>
+
+            <div class="strength-track">
+                <div id="strengthBar"></div>
+            </div>
+
+            <div class="strength-info">
+                <span>STRENGTH</span>
+                <strong id="rating">Not analyzed</strong>
+            </div>
+
+            <button id="analyzeBtn" class="primary-btn">
+                Analyze Password →
+            </button>
+
+            <button id="generateBtn" class="secondary-btn">
+                Generate Secure Password
+            </button>
+
+            <div id="results" class="results hidden">
+
+                <h3>Analysis Results</h3>
+
+                <div class="result-grid">
+                    <div class="result-box">
+                        <span>SCORE</span>
+                        <strong id="score">--</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <span>ENTROPY</span>
+                        <strong id="entropy">--</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <span>CRACK TIME</span>
+                        <strong id="crackTime">--</strong>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h4>Issues Detected</h4>
+                    <ul id="issues"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h4>Suggestions</h4>
+                    <ul id="suggestions"></ul>
+                </div>
+
+            </div>
+
+            <p id="error" class="error"></p>
+
+        </section>
+
+        <footer>
+            <p>SecureCheck © 2026 | Your password is never stored.</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/Scripts.js') }}"></script>
+</body>
+</html>
